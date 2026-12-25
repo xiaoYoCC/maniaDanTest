@@ -1,2 +1,2 @@
-## 新增
-- MSD 值：嵌入 MinaCalc（Etterna）WASM 計算 4K MSD overall，可在設定開關。
+## 移除
+- 設定頁的段位校正欄位。

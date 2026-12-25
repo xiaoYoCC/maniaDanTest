@@ -16,10 +16,10 @@ button,select,input[type=number]{width:100%;min-height:46px;margin-top:8px;borde
 <label><input type="checkbox" id="showOD"> OD</label>
 <label><input type="checkbox" id="showRate"> 倍速</label>
 <label><input type="checkbox" id="showLN"> LN 比例</label>
-<label>段位校正（一直高一段就填 -1）<input type="number" id="off" step="0.5"></label></section>
+</section>
 <button onclick="A.diag()">複製診斷資訊</button><button id="go">開始／套用</button><button onclick="A.stop()">停止</button><button onclick="A.clear()">清除譜面索引（下次開始重建）</button>
 <script>
-const d={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,extra:true,off:0,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true};let c=d;try{c=Object.assign({},d,JSON.parse(A.load()))}catch(e){}
+const d={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,extra:true,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true};let c=d;try{c=Object.assign({},d,JSON.parse(A.load()))}catch(e){}
 for(const k in d){const e=document.getElementById(k);e[e.type=='checkbox'?'checked':'value']=c[k]}
 go.onclick=()=>{const o={};for(const k in d){const e=document.getElementById(k);o[k]=e.type=='checkbox'?e.checked:k=='accent'?e.value:+e.value}A.start(JSON.stringify(o))};
 </script>
