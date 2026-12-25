@@ -14125,11 +14125,9 @@ const parts=[];
 if(cfg.showSR)parts.push('★'+osuSR(N,m.K).toFixed(2));
 if(cfg.showPattern!==false)parts.push(patternType(N,m.K,l));
 if(cfg.showMSD&&m.K==4&&typeof msdOverall=='function'){const mv=msdOverall(N.map(n=>({k:n.c,h:Math.round(n.s),t:n.e>n.s?Math.round(n.e):-1})),1);if(mv>0)parts.push('MSD '+mv.toFixed(2))}
-if(cfg.showSunny)parts.push('Sunny '+r.sr.toFixed(2));
 $('s').textContent=parts.join(' · ');
 const xp=[];
 if(cfg.showOD)xp.push('OD '+m.od);
-if(cfg.showLN)xp.push('LN '+Math.round(l*100)+'%');
 $('x').textContent=xp.join(' · ');window.A&&A.note&&A.note(`${$('t').textContent} [${$('v').textContent}] ${rate}x sunny=${r.sr.toFixed(2)} → ${danText}`);anim()}
 function tap(){rate=rate==1?1.5:rate==1.5?.75:1;if(last)show()}
 function setRate(r){r=+r;if(!(r>=.5&&r<=2)||r===rate)return;rate=r;window.A&&A.note&&A.note('rate auto → '+r+'x');if(last)show()}
