@@ -1,2 +1,2 @@
-## 新增
-- 7K 段位改顯示圖標徽章（Regular 顯示 R0～R10，Gamma／Azimuth／Zenith／Stellium 顯示首字母，顏色區分），階層文字照設定顯示。
+## 更新
+- 7K 段位改用 Mania Tracker 的正式圖標（含階層變體，Regular 0～10 與 Gamma／Azimuth／Zenith／Stellium，RC 與 LN 各一套），取代上一版的自製徽章。
