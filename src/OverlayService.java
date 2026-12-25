@@ -32,7 +32,7 @@ public class OverlayService extends Service {
   void save(String t,boolean append) throws IOException {
     try(FileOutputStream f=new FileOutputStream(new File(getFilesDir(),"index2.txt"),append)){ f.write(t.getBytes("UTF-8")); }
   }
-  void deep(String name){
+  void deep(String name,int next){
     int i=name.indexOf(") [")+3; if(i<3) i=name.lastIndexOf(" [")+2;
     if(i<2||!name.endsWith("]")){ say("找不到譜面",name); return; }
     String ver=name.substring(i,name.length()-1).replace("'","'\\''");
@@ -41,9 +41,9 @@ public class OverlayService extends Service {
     int paren=ttl.lastIndexOf(" ("); if(paren>0) ttl=ttl.substring(0,paren);
     final String title=ttl.trim().replace("'","'\\''");
     new Thread(()->{ try{
-      String hits=read("find "+D+"/files -type f -size -8192k -exec grep -lF -e 'Version:"+ver+"' -e 'Version: "+ver+"' -e 'Title:"+title+"' -e 'Title: "+title+"' -e 'TitleUnicode:"+title+"' -e 'TitleUnicode: "+title+"' {} + 2>/dev/null|head -n 300");
+      String hits=read("find "+D+"/files -type f -size -32768k -exec grep -lF -e 'Version:"+ver+"' -e 'Version: "+ver+"' -e 'Title:"+title+"' -e 'Title: "+title+"' -e 'TitleUnicode:"+title+"' -e 'TitleUnicode: "+title+"' {} + 2>/dev/null|head -n 300");
       String t=hits.trim().isEmpty()?"":read(META+" "+hits.replace('\n',' '));
-      save(t,true); index(t); ui.post(()->{ if(name.equals(current)) update(2); });
+      save(t,true); index(t); ui.post(()->{ if(name.equals(current)) update(next); });
     }catch(Exception e){ say("搜尋失敗",String.valueOf(e)); } }).start();
   }
   final Handler ui=new Handler(Looper.getMainLooper());
@@ -95,14 +95,14 @@ public class OverlayService extends Service {
     if(scanning){ if(then!=null) pending=then; return; } scanning=true;
     new Thread(()->{ try{
       String t=meta(read(scan(inc)));
-      save(t,inc);
+      if(t.contains("Version:")) save(t,inc);
       index(t); ui.post(()->{ scanning=false; if(then!=null) then.run(); Runnable q=pending; pending=null; if(q!=null) rescan(true,q); });
     }catch(Exception e){ scanning=false; say("掃描失敗",String.valueOf(e)); } }).start();
   }
   void watch(){
     File f=new File(getFilesDir(),"index2.txt"); boolean cached=false;
     if(f.length()>0){ try{ index(slurp(new FileInputStream(f))); cached=true; }catch(Exception e){} }
-    if(cached){ ui.post(()->js("ready()")); listen(); rescan(true,null); }
+    if(cached){ ui.post(()->js("ready()")); listen(); rescan(false,null); }
     else { say("首次建立索引中…","只需要做一次"); rescan(false,()->{ ui.post(()->js("ready()")); listen(); }); }
   }
   final long startedAt=System.currentTimeMillis();
@@ -142,8 +142,8 @@ public class OverlayService extends Service {
       try{ path=String.valueOf(new JSONTokener(v).nextValue()); }catch(Exception e){ path=""; }
       if(path.equals("-")){ say("不是 mania 譜面",name); return; }
       if(path.isEmpty()||path.equals("null")){
-        if(stage==0){ say("更新索引中",name); rescan(false,()->update(1)); }
-        else if(stage==1){ say("深度搜尋中…",name); deep(name); }
+        if(stage==0){ say("深度搜尋中…",name); deep(name,1); }
+        else if(stage==1){ say("更新索引中",name); rescan(false,()->update(2)); }
         else say("找不到譜面",name);
         return;
       }
