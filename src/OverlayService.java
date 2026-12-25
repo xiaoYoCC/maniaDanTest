@@ -42,6 +42,7 @@ public class OverlayService extends Service {
     final String title=ttl.trim().replace("'","'\\''");
     new Thread(()->{ try{
       String hits=read("find "+D+"/files -type f -size -32768k -exec grep -lF -e 'Version:"+ver+"' -e 'Version: "+ver+"' -e 'Title:"+title+"' -e 'Title: "+title+"' -e 'TitleUnicode:"+title+"' -e 'TitleUnicode: "+title+"' {} + 2>/dev/null|head -n 300");
+      diag("deep hits="+(hits.trim().isEmpty()?0:hits.trim().split("\n").length)+" "+name);
       String t=hits.trim().isEmpty()?"":read(META+" "+hits.replace('\n',' '));
       save(t,true); index(t); ui.post(()->{ if(name.equals(current)) update(next); });
     }catch(Exception e){ say("搜尋失敗",String.valueOf(e)); } }).start();
@@ -79,6 +80,7 @@ public class OverlayService extends Service {
   }
   void js(String s){ if(!dead) web.evaluateJavascript(s,null); }
   void say(String a,String b){ ui.post(()->js("msg("+JSONObject.quote(a)+","+JSONObject.quote(b)+")")); }
+  void diag(String s){ android.content.SharedPreferences p=getSharedPreferences("p",0); String o=s+"\n"+p.getString("diag",""); p.edit().putString("diag",o.length()>4000?o.substring(0,4000):o).apply(); }
   static Process sh(String c) throws Exception {
     java.lang.reflect.Method m=Shizuku.class.getDeclaredMethod("newProcess",String[].class,String[].class,String.class);
     m.setAccessible(true);
@@ -94,7 +96,7 @@ public class OverlayService extends Service {
   void rescan(boolean inc,Runnable then){
     if(scanning){ if(then!=null) pending=then; return; } scanning=true;
     new Thread(()->{ try{
-      String t=meta(read(scan(inc)));
+      String t=meta(read(scan(inc))); diag("rescan inc="+inc+" metaLen="+t.length());
       if(t.contains("Version:")) save(t,inc);
       index(t); ui.post(()->{ scanning=false; if(then!=null) then.run(); Runnable q=pending; pending=null; if(q!=null) rescan(true,q); });
     }catch(Exception e){ scanning=false; say("掃描失敗",String.valueOf(e)); } }).start();
@@ -144,7 +146,7 @@ public class OverlayService extends Service {
       if(path.isEmpty()||path.equals("null")){
         if(stage==0){ say("深度搜尋中…",name); deep(name,1); }
         else if(stage==1){ say("更新索引中",name); rescan(false,()->update(2)); }
-        else say("找不到譜面",name);
+        else { diag("notfound "+name); say("找不到譜面",name); }
         return;
       }
       String file=path;
