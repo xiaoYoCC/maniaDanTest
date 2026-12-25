@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{margin:0;padding:24px 16px;background:#12162a;color:#e8ebf7;font:16px system-ui}section{background:#1c2240;border-radius:16px;padding:14px;margin-bottom:12px}
+button,select,input[type=number]{width:100%;min-height:46px;margin-top:8px;border:0;border-radius:10px;font:inherit;background:#2b335c;color:#fff}
+#go{background:#ff5c9a;color:#12162a;font-weight:800}input[type=range]{width:100%;accent-color:#ff5c9a}label{display:block;margin-top:10px}h1{font-size:22px}</style>
+<h1>mania 段位監控</h1>
+<section>首次設定<button onclick="A.perm()">1. 允許懸浮視窗</button><button onclick="A.shizuku()">2. 授權 Shizuku</button></section>
+<section>外觀<label>大小<input type="range" id="scale" min="0.7" max="1.6" step="0.05"></label><label>背景不透明度<input type="range" id="opacity" min="0.3" max="1" step="0.05"></label>
+<label>主色<select id="accent"><option value="#ff5c9a">粉紅</option><option value="#4fd0f0">天藍</option><option value="#ffd166">金黃</option><option value="#7ee081">綠</option><option value="#b79cff">紫</option></select></label>
+<label><input type="checkbox" id="title"> 顯示歌名</label><label><input type="checkbox" id="diff"> 顯示難度名稱</label><label><input type="checkbox" id="extra"> 顯示 OD/速度/LN</label>
+<label>段位校正（一直高一段就填 -1）<input type="number" id="off" step="0.5"></label></section>
+<button onclick="A.diag()">複製診斷資訊</button><button id="go">開始／套用</button><button onclick="A.stop()">停止</button><button onclick="A.clear()">清除譜面索引（下次開始重建）</button>
+<script>
+const d={scale:1,opacity:.9,accent:'#ff5c9a',title:true,diff:true,extra:true,off:0};let c=d;try{c=Object.assign({},d,JSON.parse(A.load()))}catch(e){}
+for(const k in d){const e=document.getElementById(k);e[e.type=='checkbox'?'checked':'value']=c[k]}
+go.onclick=()=>{const o={};for(const k in d){const e=document.getElementById(k);o[k]=e.type=='checkbox'?e.checked:k=='accent'?e.value:+e.value}A.start(JSON.stringify(o))};
+</script>
