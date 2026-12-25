@@ -17,8 +17,8 @@ body.dark{background:#000;color:#e8ebf7}body.dark section{background:#141414}bod
 <label>主色<select id="accent"><option value="#ff5c9a">粉紅</option><option value="#4fd0f0">天藍</option><option value="#ffd166">金黃</option><option value="#7ee081">綠</option><option value="#b79cff">紫</option></select></label>
 <label><input type="checkbox" id="title"> 顯示歌名</label><label>歌名語言<select id="lang"><option value="orig">原文</option><option value="rom">英文（羅馬字）</option></select></label><label><input type="checkbox" id="diff"> 顯示難度名稱</label></section>
 <section>顯示參數
-<label><input type="checkbox" id="showDan"> 段位圖標</label>
 <label><input type="checkbox" id="showTier"> 段位階層（low~high）</label><label>階層顯示<select id="tierStyle"><option value="text">文字（mid/high）</option><option value="symbol">符號（+ ++ - --）</option></select></label>
+<label><input type="checkbox" id="showPattern"> 譜面類型（Stamina/Chordjack等）</label>
 <label><input type="checkbox" id="showSR"> 星數 ★</label>
 <label><input type="checkbox" id="showMSD"> MSD 值（4K）</label>
 <label><input type="checkbox" id="showSunny"> Sunny 值</label>
@@ -34,7 +34,7 @@ body.dark{background:#000;color:#e8ebf7}body.dark section{background:#141414}bod
 <button onclick="A.diag()">複製診斷資訊</button><button id="go">開始／套用</button><button onclick="A.stop()">停止</button><button onclick="A.clear()">清除譜面索引（下次開始重建）</button>
 <div id="sheet"><div class="box"></div></div>
 <script>
-const d={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true,lang:'orig',tierStyle:'text',theme:'blue',autoUpdate:true};let c=d;try{c=Object.assign({},d,JSON.parse(A.load()))}catch(e){}
+const d={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true,showPattern:true,lang:'orig',tierStyle:'text',theme:'blue',autoUpdate:true};let c=d;try{c=Object.assign({},d,JSON.parse(A.load()))}catch(e){}
 for(const k in d){const e=document.getElementById(k);e[e.type=='checkbox'?'checked':'value']=c[k]}
 go.onclick=()=>{const o={};for(const k in d){const e=document.getElementById(k);o[k]=e.type=='checkbox'?e.checked:(k=='accent'||k=='lang'||k=='tierStyle'||k=='theme')?e.value:+e.value}A.start(JSON.stringify(o))};
 
