@@ -108,6 +108,7 @@ public class OverlayService extends Service {
     if(f.length()>0){ try{ index(slurp(new FileInputStream(f))); cached=true; }catch(Exception e){} }
     if(cached){ ui.post(()->js("ready()")); listen(); rescan(false,null); }
     else { say("首次建立索引中…","只需要做一次"); rescan(false,()->{ ui.post(()->js("ready()")); listen(); }); }
+    new Thread(()->{ while(!dead){ try{ Thread.sleep(5000); }catch(Exception e){} if(!dead&&!scanning) rescan(true,null); } }).start();
   }
   final long startedAt=System.currentTimeMillis();
   void rateLine(String l){
@@ -148,7 +149,7 @@ public class OverlayService extends Service {
       if(path.isEmpty()||path.equals("null")){
         if(stage==0){ say("更新索引中",name); rescan(true,()->update(1)); }
         else if(stage==1){ say("深度搜尋中…",name); deep(name,2); }
-        else if(stage==2){ say("更新索引中",name); rescan(false,()->update(3)); }
+
         else { diag("notfound "+name); say("找不到譜面",name); }
         return;
       }
