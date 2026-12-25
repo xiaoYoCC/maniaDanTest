@@ -50,7 +50,7 @@ document.body.className=c.theme=='light'?'light':c.theme=='dark'?'dark':'';
 document.getElementById('theme').addEventListener('change',e=>document.body.className=e.target.value=='light'?'light':e.target.value=='dark'?'dark':'');
 try{document.getElementById('ver').textContent='目前版本 v'+A.version()}catch(e){}
 if(c.autoUpdate!==false)try{A.checkUpdate()}catch(e){}
-let autoTimer;const autoApply=()=>{clearTimeout(autoTimer);autoTimer=setTimeout(()=>document.getElementById('go').click(),400)};
+let autoTimer;const autoApply=()=>{clearTimeout(autoTimer);autoTimer=setTimeout(()=>{const o={};for(const k in d){const e=document.getElementById(k);if(!e)continue;o[k]=e.type=='checkbox'?e.checked:(k=='accent'||k=='lang'||k=='tierStyle'||k=='theme')?e.value:+e.value}try{A.apply(JSON.stringify(o))}catch(e){}},400)};
 document.querySelectorAll('input,select').forEach(e=>{e.addEventListener('change',autoApply);e.addEventListener('input',autoApply)});
 const sheetEl=document.getElementById('sheet');sheetEl.addEventListener('click',e=>{if(!e.target.closest('.box button'))sheetEl.classList.remove('open')});sheetEl.addEventListener('touchend',e=>{if(e.target.id=='sheet')sheetEl.classList.remove('open')});
 </script>

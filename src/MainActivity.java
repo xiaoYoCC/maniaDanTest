@@ -33,6 +33,7 @@ public class MainActivity extends Activity {
         Intent s=new Intent(MainActivity.this,OverlayService.class); stopService(s); startForegroundService(s);
       });
     }
+    @JavascriptInterface public void apply(String cfg){ getSharedPreferences("p",0).edit().putString("cfg",cfg).apply(); OverlayService o=OverlayService.inst; if(o!=null&&!o.dead) o.ui.post(()->o.js("setCfg("+cfg+")")); }
     @JavascriptInterface public void diag(){
       if(!ready()) return;
       String s=getSharedPreferences("p",0).getString("diag","");

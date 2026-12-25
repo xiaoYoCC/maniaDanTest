@@ -51,10 +51,10 @@ public class OverlayService extends Service {
   }
   final Handler ui=new Handler(Looper.getMainLooper());
   WindowManager wm; WindowManager.LayoutParams lp; WebView web; Process loop;
-  String current; boolean started, scanning, dead; Runnable pending;
+  String current; boolean started, scanning, dead; Runnable pending; static OverlayService inst;
   public IBinder onBind(Intent i){ return null; }
   public void onCreate(){
-    super.onCreate();
+    super.onCreate(); inst=this;
     getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel("c","監控",NotificationManager.IMPORTANCE_LOW));
     startForeground(1,new Notification.Builder(this,"c").setSmallIcon(android.R.drawable.ic_menu_view).setContentTitle("mania 段位監控中").build());
     float den=getResources().getDisplayMetrics().density;

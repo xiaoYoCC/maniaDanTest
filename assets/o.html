@@ -14123,7 +14123,7 @@ $('d').innerHTML=cfg.tierStyle=='symbol'?`<img src="${d.iconSymbol}" alt="${d.te
 $('d').style.display='';
 const parts=[];
 if(cfg.showSR)parts.push('★'+osuSR(N,m.K).toFixed(2));
-if(cfg.showMSD&&m.K==4&&typeof msdOverall=='function'){const mv=msdOverall(N.map(n=>({k:n.c,h:Math.round(n.s),t:n.e>n.s?Math.round(n.e):-1})),1);if(mv>0)parts.push('MSD '+mv.toFixed(2));else if(!window.msdRetry){window.msdRetry=setTimeout(()=>{window.msdRetry=0;if(last)show()},1200)}}
+if(cfg.showMSD&&m.K==4&&typeof msdOverall=='function'){const mv=msdOverall(N.map(n=>({k:n.c,h:Math.round(n.s),t:n.e>n.s?Math.round(n.e):-1})),1);if(mv>0)parts.push('MSD '+mv.toFixed(2))}
 $('s').textContent=parts.join(' · ');
 const xp=[];
 if(cfg.showOD)xp.push('OD '+m.od);
