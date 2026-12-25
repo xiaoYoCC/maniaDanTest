@@ -72,7 +72,7 @@ public class OverlayService extends Service {
         float dx=e.getRawX()-sx, dy=e.getRawY()-sy;
         if(e.getAction()==MotionEvent.ACTION_DOWN){ sx=e.getRawX(); sy=e.getRawY(); ox=lp.x; oy=lp.y; moved=false; }
         else if(e.getAction()==MotionEvent.ACTION_MOVE){ if(Math.abs(dx)+Math.abs(dy)>24) moved=true; if(moved){ lp.x=ox+(int)dx; lp.y=oy+(int)dy; wm.updateViewLayout(v,lp); } }
-        else if(e.getAction()==MotionEvent.ACTION_UP){ if(moved) getSharedPreferences("p",0).edit().putInt("x",lp.x).putInt("y",lp.y).apply(); else js("tap()"); }
+        else if(e.getAction()==MotionEvent.ACTION_UP){ if(moved) getSharedPreferences("p",0).edit().putInt("x",lp.x).putInt("y",lp.y).apply(); }
         return true;
       }
     });
