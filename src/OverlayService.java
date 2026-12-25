@@ -41,7 +41,8 @@ public class OverlayService extends Service {
     int paren=ttl.lastIndexOf(" ("); if(paren>0) ttl=ttl.substring(0,paren);
     final String title=ttl.trim().replace("'","'\\''");
     new Thread(()->{ try{
-      String hits=read("find "+D+"/files -type f -size -32768k -exec grep -lF -e 'Version:"+ver+"' -e 'Version: "+ver+"' -e 'Title:"+title+"' -e 'Title: "+title+"' -e 'TitleUnicode:"+title+"' -e 'TitleUnicode: "+title+"' {} + 2>/dev/null|head -n 300");
+      String F="find "+D+"/files -type f -size -32768k -exec grep -lF ";
+      String hits=read("{ "+F+"'Version:"+ver+"' {} + 2>/dev/null; "+F+"'Version: "+ver+"' {} + 2>/dev/null; "+F+"'Title:"+title+"' {} + 2>/dev/null; "+F+"'Title: "+title+"' {} + 2>/dev/null; "+F+"'TitleUnicode:"+title+"' {} + 2>/dev/null; } | sort -u | head -n 300");
       diag("deep hits="+(hits.trim().isEmpty()?0:hits.trim().split("\n").length)+" "+name);
       String t=hits.trim().isEmpty()?"":read(META+" "+hits.replace('\n',' '));
       save(t,true); index(t); ui.post(()->{ if(name.equals(current)) update(next); });
