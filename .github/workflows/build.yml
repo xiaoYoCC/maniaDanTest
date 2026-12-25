@@ -7,6 +7,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: bash build.sh
-      - run: gh release create "v$GITHUB_RUN_NUMBER" maniadan.apk --notes apk
+      - run: bash build.sh
         env:
-          GH_TOKEN: ${{ github.token }}
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
