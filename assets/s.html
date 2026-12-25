@@ -9,6 +9,7 @@ button,select,input[type=number]{width:100%;min-height:46px;margin-top:8px;borde
 #sheet button.sel{color:#ff5c9a;font-weight:800}
 .selbtn{text-align:left;padding:0 14px}
 body.light{background:#f2f4fb;color:#1a1f38}body.light section{background:#fff}body.light button,body.light select{background:#e3e8f7;color:#1a1f38}body.light #go{background:#ff5c9a;color:#fff}body.light #sheet .box{background:#fff}body.light #sheet button{color:#1a1f38;background:none}
+body.dark{background:#000;color:#e8ebf7}body.dark section{background:#141414}body.dark button,body.dark select{background:#262626;color:#fff}body.dark #sheet .box{background:#141414}
 </style>
 <h1>mania 段位監控</h1>
 <section>首次設定<button onclick="A.perm()">1. 允許懸浮視窗</button><button onclick="A.shizuku()">2. 授權 Shizuku</button></section>
@@ -25,7 +26,7 @@ body.light{background:#f2f4fb;color:#1a1f38}body.light section{background:#fff}b
 <label><input type="checkbox" id="showRate"> 倍速</label>
 <label><input type="checkbox" id="showLN"> LN 比例</label>
 </section>
-<section>設定<label>主題<select id="theme"><option value="dark">黑（深色）</option><option value="light">白（淺色）</option></select></label>
+<section>設定<label>主題<select id="theme"><option value="blue">預設（藍色）</option><option value="dark">黑（深色）</option><option value="light">白（淺色）</option></select></label>
 <label><input type="checkbox" id="autoUpdate"> 開啟軟體時檢查更新</label>
 <button onclick="A.checkUpdate()">檢查更新</button>
 <button onclick="A.resetPos()">重置小視窗位置</button>
@@ -33,7 +34,7 @@ body.light{background:#f2f4fb;color:#1a1f38}body.light section{background:#fff}b
 <button onclick="A.diag()">複製診斷資訊</button><button id="go">開始／套用</button><button onclick="A.stop()">停止</button><button onclick="A.clear()">清除譜面索引（下次開始重建）</button>
 <div id="sheet"><div class="box"></div></div>
 <script>
-const d={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true,lang:'orig',tierStyle:'text',theme:'dark',autoUpdate:true};let c=d;try{c=Object.assign({},d,JSON.parse(A.load()))}catch(e){}
+const d={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true,lang:'orig',tierStyle:'text',theme:'blue',autoUpdate:true};let c=d;try{c=Object.assign({},d,JSON.parse(A.load()))}catch(e){}
 for(const k in d){const e=document.getElementById(k);e[e.type=='checkbox'?'checked':'value']=c[k]}
 go.onclick=()=>{const o={};for(const k in d){const e=document.getElementById(k);o[k]=e.type=='checkbox'?e.checked:(k=='accent'||k=='lang'||k=='tierStyle'||k=='theme')?e.value:+e.value}A.start(JSON.stringify(o))};
 
@@ -45,12 +46,12 @@ document.querySelectorAll('select').forEach(sel=>{
   btn.onclick=()=>{
     const sh=document.getElementById('sheet');const box=sh.querySelector('.box');box.innerHTML='';
     [...sel.options].forEach(o=>{const b=document.createElement('button');b.textContent=o.textContent;if(o.value==sel.value)b.className='sel';
-      b.onclick=()=>{sel.value=o.value;sync();sh.classList.remove('open')};box.appendChild(b)});
+      b.onclick=()=>{sel.value=o.value;sync();sel.dispatchEvent(new Event('change'));sh.classList.remove('open')};box.appendChild(b)});
     sh.classList.add('open');
   };
 });
-document.body.className=c.theme=='light'?'light':'';
-document.getElementById('theme').addEventListener('change',e=>document.body.className=e.target.value=='light'?'light':'');
+document.body.className=c.theme=='light'?'light':c.theme=='dark'?'dark':'';
+document.getElementById('theme').addEventListener('change',e=>document.body.className=e.target.value=='light'?'light':e.target.value=='dark'?'dark':'');
 try{document.getElementById('ver').textContent='目前版本 v'+A.version()}catch(e){}
 if(c.autoUpdate!==false)try{A.checkUpdate()}catch(e){}
 document.getElementById('sheet').onclick=e=>{if(e.target.id=='sheet')e.target.classList.remove('open')};
