@@ -93,7 +93,7 @@ public class OverlayService extends Service {
     in.close(); return o.toString("UTF-8");
   }
   static String read(String c) throws Exception { Process p=sh(c); String s=slurp(p.getInputStream()); p.waitFor(); return s; }
-  void index(String t){ ui.post(()->js("setIndex("+JSONObject.quote(t)+")")); }
+  void index(String t){ ui.post(()->{ int i=0; while(i<t.length()){ int j=Math.min(t.length(),i+60000); if(j<t.length()){ int k=t.lastIndexOf('\n',j); if(k>i) j=k+1; } js("setIndex("+JSONObject.quote(t.substring(i,j))+")"); i=j; } }); }
   void rescan(boolean inc,Runnable then){
     if(scanning){ if(then!=null) pending=then; return; } scanning=true;
     new Thread(()->{ try{

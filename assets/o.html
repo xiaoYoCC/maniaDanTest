@@ -58,7 +58,7 @@ function setIndex(t){for(const l of t.split(/\r?\n/)){const m=l.match(/^([^:]+):
 ix={};for(const p in info){const o=info[p];if(!o.Title||!o.Version)continue;
 const e={p,mode:+o.Mode||0,ts:[...new Set([o.Title,o.TitleUnicode].filter(Boolean).map(nm))],cr:nm(o.Creator||''),v:nm('['+o.Version+']'),v2:nm('['+o.Version.replace(/^\[4K\]\s*/,'')+']')};
 for(const a of[...new Set([o.Artist,o.ArtistUnicode].filter(Boolean))])for(const ti of[...new Set([o.Title,o.TitleUnicode].filter(Boolean))])ix[nm(`${a} - ${ti} (${o.Creator}) [${o.Version}]`)]=e;
-ix['\0'+p]=e}return Object.keys(info).length}
+ix['\0'+p]=e}A.note('index entries='+Object.keys(info).length);return Object.keys(info).length}
 function find(n){const q=nm(n);let h=ix[q];
 if(!h){const all=[...new Set(Object.values(ix))],cr=nm((n.match(/\(([^()]*)\)\s*\[/)||[])[1]||'');
 const c=all.filter(e=>(q.endsWith(e.v)||q.endsWith(e.v2))&&e.ts.some(t=>t&&q.includes(t)))
