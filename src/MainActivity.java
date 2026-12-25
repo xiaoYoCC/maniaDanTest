@@ -65,7 +65,7 @@ public class MainActivity extends Activity {
               java.io.FileOutputStream out=new java.io.FileOutputStream(new java.io.File(getCacheDir(),"update.apk"));
               byte[] buf=new byte[65536]; int n; while((n=in.read(buf))>0) out.write(buf,0,n);
               out.close(); in.close();
-              runOnUiThread(()->{ Uri uri=Uri.parse("content://t.maniadan.apk/update.apk");
+              runOnUiThread(()->{ if(!getPackageManager().canRequestPackageInstalls()){ toast("請先允許安裝未知應用程式"); startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName()))); return; } toast("下載完成，開啟安裝…"); Uri uri=Uri.parse("content://t.maniadan.apk/update.apk");
                 Intent it=new Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/vnd.android.package-archive")
                   .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(it); });
