@@ -56,9 +56,19 @@ public class MainActivity extends Activity {
         final String fapk=apk;
         runOnUiThread(()->new android.app.AlertDialog.Builder(MainActivity.this)
           .setTitle("有新版本 "+tag).setMessage("目前版本 "+cur+"，要下載更新嗎？")
-          .setPositiveButton("下載", (d,w)->{ if(fapk!=null){ android.app.DownloadManager dm=(android.app.DownloadManager)getSystemService(DOWNLOAD_SERVICE);
-            dm.enqueue(new android.app.DownloadManager.Request(Uri.parse(fapk)).setTitle("maniadan "+tag).setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED).setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS,"maniadan-"+tag+".apk"));
-            toast("下載中，完成後點通知安裝"); } })
+          .setPositiveButton("下載並安裝", (d,w)->{ if(fapk!=null){ toast("下載中…");
+            new Thread(()->{ try{
+              java.net.HttpURLConnection cc=(java.net.HttpURLConnection)new java.net.URL(fapk).openConnection();
+              cc.setRequestProperty("User-Agent","maniadan"); cc.setInstanceFollowRedirects(true);
+              java.io.InputStream in=cc.getInputStream();
+              java.io.FileOutputStream out=new java.io.FileOutputStream(new java.io.File(getCacheDir(),"update.apk"));
+              byte[] buf=new byte[65536]; int n; while((n=in.read(buf))>0) out.write(buf,0,n);
+              out.close(); in.close();
+              runOnUiThread(()->{ Uri uri=Uri.parse("content://t.maniadan.apk/update.apk");
+                Intent it=new Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/vnd.android.package-archive")
+                  .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(it); });
+            }catch(Exception e){ toast("下載失敗"); } }).start(); } })
           .setNeutralButton("開啟 GitHub", (d,w)->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url))))
           .setNegativeButton("稍後", null).show());
       }catch(Exception e){ toast("檢查更新失敗"); } }).start();
