@@ -36,10 +36,10 @@ public class OverlayService extends Service {
     int i=name.indexOf(") [")+3; if(i<3) i=name.lastIndexOf(" [")+2;
     if(i<2||!name.endsWith("]")){ say("找不到譜面",name); return; }
     String ver=name.substring(i,name.length()-1).replace("'","'\\''");
-    String head=name.substring(0,i-2), title=head;
-    int dash=head.indexOf(" - "); if(dash>=0) title=head.substring(dash+3);
-    int paren=title.lastIndexOf(" ("); if(paren>0) title=title.substring(0,paren);
-    title=title.trim().replace("'","'\\''");
+    String head=name.substring(0,i-2), ttl=head;
+    int dash=head.indexOf(" - "); if(dash>=0) ttl=head.substring(dash+3);
+    int paren=ttl.lastIndexOf(" ("); if(paren>0) ttl=ttl.substring(0,paren);
+    final String title=ttl.trim().replace("'","'\\''");
     new Thread(()->{ try{
       String hits=read("find "+D+"/files -type f -size -8192k -exec grep -lF -e 'Version:"+ver+"' -e 'Version: "+ver+"' -e 'Title:"+title+"' -e 'Title: "+title+"' -e 'TitleUnicode:"+title+"' -e 'TitleUnicode: "+title+"' {} + 2>/dev/null|head -n 300");
       String t=hits.trim().isEmpty()?"":read(META+" "+hits.replace('\n',' '));
