@@ -14112,7 +14112,7 @@ let danText;
 const isLN=l>=(m.K==7?.375:.45);
 if(m.K==7){danText=dan7(r.sr,isLN);const ic=dan7Icon(danText,isLN);const t7=danText.replace(/^(Regular \d+|Gamma|Azimuth|Zenith|Stellium)\s*/,'');$('d').innerHTML=cfg.tierStyle=='symbol'?(cfg.showDan&&ic?`<span class="danWrap"><img src="${dan7Icon(danText.replace(/\s*(low|mid\/low|mid|mid\/high|high)$/,''),isLN)}" alt="${danText}">${cfg.showTier&&tierTxt(t7)?`<span class="badge" style="color:${badgeColor(danText)}">${tierTxt(t7)}</span>`:''}</span>`:''):(cfg.showDan&&ic?`<img src="${ic}" alt="${danText}">`:'')+(cfg.showTier?`<span>${tierTxt(t7)}</span>`:'')}
 else if(m.K!=4){$('d').textContent=danText=m.K+'K'}
-else{const mk=src.length+'@'+rate;if(info.mk!==mk){info.mk=mk;try{info.mv=mixedDan(src,rate)}catch(e){info.mv=0}}const xv=info.mv||xdc1Dan(N.map(n=>({k:n.c,h:Math.round(n.s),t:n.e>n.s?Math.round(n.e):-1})));const d=danInfo((xv>0?xv:idx(r.sr)),isLN);danText=d.text;
+else{const mk=src.length+'@'+rate;if(info.mk!==mk){info.mk=mk;try{info.mv=mixedDan(src,rate)}catch(e){info.mv=0}}const xv=Math.max(info.mv||0,xdc1Dan(N.map(n=>({k:n.c,h:Math.round(n.s),t:n.e>n.s?Math.round(n.e):-1}))));const d=danInfo((xv>0?xv:idx(r.sr)),isLN);danText=d.text;
 $('d').innerHTML=cfg.tierStyle=='symbol'?`<img src="${d.iconSymbol}" alt="${d.text}">`:`<img src="${d.icon}" alt="${d.text}">`+(cfg.showTier?`<span class="tier">${tierTxt(d.tier)}</span>`:'')}
 $('d').style.display=cfg.showDan?'':'none';
 const parts=[];
