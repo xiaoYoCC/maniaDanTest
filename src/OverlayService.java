@@ -41,8 +41,8 @@ public class OverlayService extends Service {
     int paren=ttl.lastIndexOf(" ("); if(paren>0) ttl=ttl.substring(0,paren);
     final String title=ttl.trim().replace("'","'\\''");
     new Thread(()->{ try{
-      String F="find "+D+"/files -type f -size -32768k 2>/dev/null | xargs -n 100 grep -lF ";
-      String hits=read("{ "+F+"'Version:"+ver+"' 2>/dev/null; "+F+"'Version: "+ver+"' 2>/dev/null; "+F+"'Title:"+title+"' 2>/dev/null; "+F+"'Title: "+title+"' 2>/dev/null; "+F+"'TitleUnicode:"+title+"' 2>/dev/null; } | sort -u | head -n 300");
+      String F="find "+D+"/files -type f -size -2048k 2>/dev/null | xargs -n 100 grep -lF ";
+      String hits=read("{ "+F+"'Title:"+title+"' 2>/dev/null; "+F+"'Title: "+title+"' 2>/dev/null; } | sort -u | head -n 300");
       diag("deep hits="+(hits.trim().isEmpty()?0:hits.trim().split("\n").length)+" "+name);
       String t=hits.trim().isEmpty()?"":read(META+" "+hits.replace('\n',' '));
       diag("realm "+read("ls -l "+D+"/*.realm 2>/dev/null; find "+D+"/files -type f | wc -l; grep -a -o -E '.{0,60}"+title+".{0,60}' "+D+"/client.realm 2>/dev/null | head -n 5"));
