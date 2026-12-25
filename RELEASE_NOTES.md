@@ -1,2 +1,4 @@
-## 更新
-- dan 估算改用 XDC1 演算法（參考 Daniel / TheBagelOfMan 的開源實作移植）：專為 4K mania 設計，含手指/手腕/抖動技巧、LN 按壓與耐力模型。StaminaMap Pack 驗證：Beta~Epsilon 幾乎正中標示段位，10th 判 10.5、Alpha 判 11.7（馬拉松譜會略高判）。
+## 新增
+- 7K 段位判定：Sunny 值查 7K 段位表（Regular 0~10、Gamma/Azimuth/Zenith/Stellium），LN 有獨立表；LN 判定門檻照 Mania Tracker（4K 45%、7K 37.5%）。
+- 設定頁顯示參數開關：段位圖標、階層、星數、MSD、Sunny、OD、倍速、LN 比例可個別開關。
+- 視窗寬度滑桿，大小滑桿範圍放大到 0.5~2 倍。
