@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: unzip -o *.zip && bash build.sh
+      - run: bash build.sh
       - run: gh release create "v$GITHUB_RUN_NUMBER" maniadan.apk --notes apk
         env:
           GH_TOKEN: ${{ github.token }}
