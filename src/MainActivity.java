@@ -36,7 +36,7 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void diag(){
       if(!ready()) return;
       String s=getSharedPreferences("p",0).getString("diag","");
-      try{ s+="\n--- log ---\n"+OverlayService.read("cd "+OverlayService.D+"/logs;tail -n 60 $(ls -t *.runtime.log|head -n 1);echo ---network---;tail -n 40 $(ls -t *.network.log|head -n 1)"); }catch(Exception e){ s+=e; }
+      try{ s+="\n--- log ---\n"+OverlayService.read("cd "+OverlayService.D+"/logs;tail -n 60 $(ls -t *.runtime.log|head -n 1);echo ---network---;tail -n 40 $(ls -t *.network.log|head -n 1);echo ---files---;cd ..;ls;echo ---ini---;grep -iH "mod" *.ini 2>/dev/null|head -n 40"); }catch(Exception e){ s+=e; }
       String t=s;
       runOnUiThread(()->{ ((android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(android.content.ClipData.newPlainText("diag",t)); toast("已複製"); });
     }

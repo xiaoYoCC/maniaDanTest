@@ -4632,7 +4632,7 @@ sr*=n/(n+60);if(sr>9)sr=9+(sr-9)/1.2;
 return{sr:sr*.975,D,peak:C.reduce((a,b)=>Math.max(a,b),0),dur:(end-t0)/1000,t0,end}}
 const ln=l=>l.filter(n=>n.e>n.s).length/l.length;
 
-const $=i=>document.getElementById(i),info={};let ix={},cfg={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,extra:true,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true},rate=1,last='';
+const $=i=>document.getElementById(i),info={};let ix={},cfg={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true},rate=1,last='';
 const nm=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
 function setIndex(t){for(const l of t.split(/\r?\n/)){const m=l.match(/^([^:]+):(\w+)\s*:(.*)$/);if(m)(info[m[1]]=info[m[1]]||{})[m[2]]=m[3].trim()}
 ix={};for(const p in info){const o=info[p];if(!o.Title||!o.Version)continue;
@@ -4653,7 +4653,7 @@ let over=false,hold=1,close=Math.abs(e-s);for(let k=0;k<K;k++){if(en[k]>s+1&&e>e
 ind[c]=dec(ind[c],s-st[c],.125)+2*hold;hi=dt<=1?Math.max(hi,ind[c]):ind[c];all=dec(all,dt,.3)+(1+(over?1/(1+Math.exp(.27*(30-close))):0))*hold;st[c]=s;en[c]=e;peak=Math.max(peak,hi+all)}
 peaks.push(peak);let w=1,sum=0;for(const p of peaks.sort((a,b)=>b-a)){sum+=p*w;w*=.9}return sum*.018}
 function fit(){requestAnimationFrame(()=>window.A&&A.resize(Math.ceil($('c').offsetHeight*cfg.scale),Math.ceil((cfg.width||260)*cfg.scale)))}
-function setCfg(c){Object.assign(cfg,c);const e=$('c');e.style.zoom=cfg.scale;e.style.setProperty('--a',cfg.accent);e.style.setProperty('--o',cfg.opacity);$('t').hidden=!cfg.title;$('v').hidden=!cfg.diff;$('x').hidden=!cfg.extra;$('c').style.width=(cfg.width||260)+'px';fit();if(last)show()}
+function setCfg(c){Object.assign(cfg,c);const e=$('c');e.style.zoom=cfg.scale;e.style.setProperty('--a',cfg.accent);e.style.setProperty('--o',cfg.opacity);$('t').hidden=!cfg.title;$('v').hidden=!cfg.diff;$('x').hidden=!(cfg.showOD||cfg.showRate||cfg.showLN);$('c').style.width=(cfg.width||260)+'px';fit();if(last)show()}
 function anim(){const e=$('c');e.classList.remove('in');void e.offsetWidth;e.classList.add('in');fit()}
 function ready(){msg('準備完成','已索引 '+Object.keys(info).length+' 個譜面，回 osu! 選歌')}
 function msg(a,b){last='';$('t').textContent=a;$('v').textContent=b||'';$('d').textContent='--';$('s').textContent=$('x').textContent='';anim()}
