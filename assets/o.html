@@ -14073,7 +14073,19 @@ global.mixedEstimate = mixedEstimate;
 if (typeof module !== "undefined" && module.exports) module.exports = { mixedDan: mixedDan, mixedEstimate: mixedEstimate };
 })(typeof window !== "undefined" ? window : globalThis);
 
-function dan7Icon(label,isLN){const m=label.match(/^(?:Regular (\d+)|(Gamma|Azimuth|Zenith|Stellium))\s*(.*)$/);if(!m)return '';const name=(m[1]!==undefined?m[1]:m[2].toLowerCase());const tier=(m[3]||'').replace('/','-');const suf=tier&&tier!=='mid'?'-'+tier:'';return 'dans/7k/'+(isLN?'ln':'rc')+'/'+name+suf+'.svg'}
+const $=i=>document.getElementById(i),info={};let ix={},cfg={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true,lang:'orig'},rate=1,last='';
+const nm=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+function setIndex(t){for(const l of t.split(/\r?\n/)){const m=l.match(/^([^:]+):(\w+)\s*:(.*)$/);if(m)(info[m[1]]=info[m[1]]||{})[m[2]]=m[3].trim()}
+ix={};for(const p in info){const o=info[p];if(!o.Title||!o.Version)continue;
+const e={p,mode:+o.Mode||0,ts:[...new Set([o.Title,o.TitleUnicode].filter(Boolean).map(nm))],cr:nm(o.Creator||''),v:nm('['+o.Version+']'),v2:nm('['+o.Version.replace(/^\[4K\]\s*/,'')+']')};
+for(const a of[...new Set([o.Artist,o.ArtistUnicode].filter(Boolean))])for(const ti of[...new Set([o.Title,o.TitleUnicode].filter(Boolean))])ix[nm(`${a} - ${ti} (${o.Creator}) [${o.Version}]`)]=e;
+ix['\0'+p]=e}return Object.keys(info).length}
+function find(n){const q=nm(n);let h=ix[q];
+if(!h){const all=[...new Set(Object.values(ix))],cr=nm((n.match(/\(([^()]*)\)\s*\[/)||[])[1]||'');
+const c=all.filter(e=>(q.endsWith(e.v)||q.endsWith(e.v2))&&e.ts.some(t=>t&&q.includes(t)))
+.map(e=>({e,s:Math.max(...e.ts.filter(t=>q.includes(t)).map(t=>t.length))+(cr&&e.cr===cr?1000:0)+(e.mode===3?100:0)}))
+.sort((a,b)=>b.s-a.s);h=c[0]&&c[0].e;A.note('find cand='+c.length+' all='+all.length+' top='+(c[0]?c[0].e.ts.join('/')+'|'+c[0].e.v+'|mode'+c[0].e.mode:'-')+' '+n);
+}
 return h?(h.mode===3?h.p:'-'):''}
 function osuSR(N,K){const o=[...N].sort((a,b)=>Math.round(a.s)-Math.round(b.s)),st=Array(K).fill(0),en=Array(K).fill(0),ind=Array(K).fill(0),peaks=[],dec=(v,ms,b)=>v*b**(ms/1000);let hi=0,all=1,peak=0,end=0;
 for(let i=1;i<o.length;i++){const n=o[i],s=n.s,e=Math.max(n.s,n.e),prev=o[i-1].s,dt=s-prev,c=n.c;if(i==1)end=Math.ceil(s/400)*400;
@@ -14091,7 +14103,7 @@ const N=m.notes.map(n=>({c:n.c,s:n.s/rate,e:n.e/rate})),r=analyze(N,m.K,m.od),l=
 $('t').textContent=cfg.lang=='rom'?(g('Title')||g('TitleUnicode')):(g('TitleUnicode')||g('Title'));$('v').textContent=g('Version');
 let danText;
 const isLN=l>=(m.K==7?.375:.45);
-if(m.K==7){danText=dan7(r.sr,isLN);$('d').innerHTML=cfg.showDan?`<img src="${dan7Icon(danText,isLN)}" style="height:34px;vertical-align:middle">`+(cfg.showTier?' '+danText.split(' ').slice(-1)[0]:''):danText}
+if(m.K==7){danText=dan7(r.sr,isLN);$('d').textContent=danText}
 else if(m.K!=4){$('d').textContent=danText=m.K+'K'}
 else{const mk=src.length+'@'+rate;if(info.mk!==mk){info.mk=mk;try{info.mv=mixedDan(src,rate)}catch(e){info.mv=0}}const xv=info.mv||xdc1Dan(N.map(n=>({k:n.c,h:Math.round(n.s),t:n.e>n.s?Math.round(n.e):-1})));const d=danInfo((xv>0?xv:idx(r.sr)),isLN);danText=d.text;
 $('d').innerHTML=`<img src="${d.icon}" alt="${d.text}">`+(cfg.showTier?`<span class="tier">${d.tier}</span>`:'')}
