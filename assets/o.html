@@ -14104,7 +14104,7 @@ const N=m.notes.map(n=>({c:n.c,s:n.s/rate,e:n.e/rate})),r=analyze(N,m.K,m.od),l=
 $('t').textContent=cfg.lang=='rom'?(g('Title')||g('TitleUnicode')):(g('TitleUnicode')||g('Title'));$('v').textContent=g('Version');
 let danText;
 const isLN=l>=(m.K==7?.375:.45);
-if(m.K==7){danText=dan7(r.sr,isLN);const ic=dan7Icon(danText,isLN);$('d').innerHTML=(cfg.showDan&&ic?`<img src="${ic}" alt="${danText}">`:'')+(cfg.showTier?`<span>${danText}</span>`:'')}
+if(m.K==7){danText=dan7(r.sr,isLN);const ic=dan7Icon(danText,isLN);$('d').innerHTML=(cfg.showDan&&ic?`<img src="${ic}" alt="${danText}">`:'')+(cfg.showTier?`<span>${danText.replace(/^(Regular \d+|Gamma|Azimuth|Zenith|Stellium)\s*/,'')}</span>`:'')}
 else if(m.K!=4){$('d').textContent=danText=m.K+'K'}
 else{const mk=src.length+'@'+rate;if(info.mk!==mk){info.mk=mk;try{info.mv=mixedDan(src,rate)}catch(e){info.mv=0}}const xv=info.mv||xdc1Dan(N.map(n=>({k:n.c,h:Math.round(n.s),t:n.e>n.s?Math.round(n.e):-1})));const d=danInfo((xv>0?xv:idx(r.sr)),isLN);danText=d.text;
 $('d').innerHTML=`<img src="${d.icon}" alt="${d.text}">`+(cfg.showTier?`<span class="tier">${d.tier}</span>`:'')}
