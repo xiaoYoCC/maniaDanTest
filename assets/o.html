@@ -14073,6 +14073,8 @@ global.mixedEstimate = mixedEstimate;
 if (typeof module !== "undefined" && module.exports) module.exports = { mixedDan: mixedDan, mixedEstimate: mixedEstimate };
 })(typeof window !== "undefined" ? window : globalThis);
 
+function dan7Icon(label){const m=label.match(/^(Regular (\d+)|Gamma|Azimuth|Zenith|Stellium)/);const name=m?m[1]:label;const short=name.startsWith('Regular')?'R'+name.split(' ')[1]:name[0];const cols={Gamma:'#7ee081',Azimuth:'#4fd0f0',Zenith:'#b79cff',Stellium:'#ffd166'};const c=cols[name]||'#ff5c9a';const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='64'><rect width='120' height='64' rx='14' fill='${c}'/><text x='60' y='42' font-size='30' font-weight='800' font-family='sans-serif' text-anchor='middle' fill='#12162a'>${short}</text></svg>`;return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg)}
+
 const $=i=>document.getElementById(i),info={};let ix={},cfg={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true,lang:'orig'},rate=1,last='';
 const nm=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
 function setIndex(t){for(const l of t.split(/\r?\n/)){const m=l.match(/^([^:]+):(\w+)\s*:(.*)$/);if(m)(info[m[1]]=info[m[1]]||{})[m[2]]=m[3].trim()}
@@ -14103,7 +14105,7 @@ const N=m.notes.map(n=>({c:n.c,s:n.s/rate,e:n.e/rate})),r=analyze(N,m.K,m.od),l=
 $('t').textContent=cfg.lang=='rom'?(g('Title')||g('TitleUnicode')):(g('TitleUnicode')||g('Title'));$('v').textContent=g('Version');
 let danText;
 const isLN=l>=(m.K==7?.375:.45);
-if(m.K==7){danText=dan7(r.sr,isLN);$('d').textContent=danText}
+if(m.K==7){danText=dan7(r.sr,isLN);$('d').innerHTML=cfg.showDan?`<img src="${dan7Icon(danText)}" style="height:34px;vertical-align:middle">`+(cfg.showTier?' '+danText.split(' ').slice(-1)[0]:''):danText}
 else if(m.K!=4){$('d').textContent=danText=m.K+'K'}
 else{const mk=src.length+'@'+rate;if(info.mk!==mk){info.mk=mk;try{info.mv=mixedDan(src,rate)}catch(e){info.mv=0}}const xv=info.mv||xdc1Dan(N.map(n=>({k:n.c,h:Math.round(n.s),t:n.e>n.s?Math.round(n.e):-1})));const d=danInfo((xv>0?xv:idx(r.sr)),isLN);danText=d.text;
 $('d').innerHTML=`<img src="${d.icon}" alt="${d.text}">`+(cfg.showTier?`<span class="tier">${d.tier}</span>`:'')}

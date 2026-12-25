@@ -1,3 +1,2 @@
 ## 新增
-- 設定可選歌名顯示原文或英文（羅馬字）。
-- 診斷資訊附上 client.realm 中的 mod 痕跡統計，用來追查倍速跟隨。
+- 7K 段位改顯示圖標徽章（Regular 顯示 R0～R10，Gamma／Azimuth／Zenith／Stellium 顯示首字母，顏色區分），階層文字照設定顯示。
