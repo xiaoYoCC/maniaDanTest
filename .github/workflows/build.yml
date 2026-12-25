@@ -10,6 +10,6 @@ jobs:
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
       - run: gh release create "v$GITHUB_RUN_NUMBER" maniadan.apk --notes-file
-RELEASE_NOTE.md
+RELEASE_NOTES.md
         env:
           GH_TOKEN: ${{ github.token }}
