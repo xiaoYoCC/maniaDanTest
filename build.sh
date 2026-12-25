@@ -11,5 +11,5 @@ $BT/d8 --min-api 26 --lib $JAR --output dex $(find classes -name '*.class') lib/
 $BT/aapt2 link -o base.apk -I $JAR --manifest AndroidManifest.xml --min-sdk-version 26 --target-sdk-version 34 -A assets
 zip -qj base.apk dex/classes.dex
 $BT/zipalign -f 4 base.apk aligned.apk
-keytool -genkeypair -keystore k.jks -storepass 123456 -keypass 123456 -alias a -keyalg RSA -keysize 2048 -validity 9999 -dname CN=a
+if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > k.jks; else keytool -genkeypair -keystore k.jks -storepass 123456 -keypass 123456 -alias a -keyalg RSA -keysize 2048 -validity 9999 -dname CN=a; fi
 $BT/apksigner sign --ks k.jks --ks-pass pass:123456 --out maniadan.apk aligned.apk
