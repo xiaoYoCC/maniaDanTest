@@ -45,6 +45,7 @@ public class OverlayService extends Service {
       String hits=read("{ "+F+"'Version:"+ver+"' {} + 2>/dev/null; "+F+"'Version: "+ver+"' {} + 2>/dev/null; "+F+"'Title:"+title+"' {} + 2>/dev/null; "+F+"'Title: "+title+"' {} + 2>/dev/null; "+F+"'TitleUnicode:"+title+"' {} + 2>/dev/null; } | sort -u | head -n 300");
       diag("deep hits="+(hits.trim().isEmpty()?0:hits.trim().split("\n").length)+" "+name);
       String t=hits.trim().isEmpty()?"":read(META+" "+hits.replace('\n',' '));
+      diag("deep meta "+t.replaceAll("(?m)^.*:(Title|Version|Creator|Mode):","$1:").substring(0,Math.min(1500,t.length())));
       save(t,true); index(t); ui.post(()->{ if(name.equals(current)) update(next); });
     }catch(Exception e){ say("搜尋失敗",String.valueOf(e)); } }).start();
   }
@@ -62,7 +63,7 @@ public class OverlayService extends Service {
     lp.gravity=Gravity.TOP|Gravity.LEFT; lp.x=getSharedPreferences("p",0).getInt("x",20); lp.y=getSharedPreferences("p",0).getInt("y",20);
     web=new WebView(this); web.getSettings().setJavaScriptEnabled(true); web.setBackgroundColor(0);
     web.addJavascriptInterface(new Object(){
-      @JavascriptInterface public void note(String s){ android.content.SharedPreferences p=getSharedPreferences("p",0); String o=s+"\n"+p.getString("diag",""); p.edit().putString("diag",o.length()>1500?o.substring(0,1500):o).apply(); }
+      @JavascriptInterface public void note(String s){ android.content.SharedPreferences p=getSharedPreferences("p",0); String o=s+"\n"+p.getString("diag",""); p.edit().putString("diag",o.length()>6000?o.substring(0,6000):o).apply(); }
       @JavascriptInterface public void resize(int h,int w){ ui.post(()->{ if(dead)return; lp.height=(int)(h*den)+2; lp.width=(int)(w*den)+2; wm.updateViewLayout(web,lp); }); }
     },"A");
     web.setOnTouchListener(new View.OnTouchListener(){
@@ -81,7 +82,7 @@ public class OverlayService extends Service {
   }
   void js(String s){ if(!dead) web.evaluateJavascript(s,null); }
   void say(String a,String b){ ui.post(()->js("msg("+JSONObject.quote(a)+","+JSONObject.quote(b)+")")); }
-  void diag(String s){ android.content.SharedPreferences p=getSharedPreferences("p",0); String o=s+"\n"+p.getString("diag",""); p.edit().putString("diag",o.length()>4000?o.substring(0,4000):o).apply(); }
+  void diag(String s){ android.content.SharedPreferences p=getSharedPreferences("p",0); String o=s+"\n"+p.getString("diag",""); p.edit().putString("diag",o.length()>6000?o.substring(0,6000):o).apply(); }
   static Process sh(String c) throws Exception {
     java.lang.reflect.Method m=Shizuku.class.getDeclaredMethod("newProcess",String[].class,String[].class,String.class);
     m.setAccessible(true);

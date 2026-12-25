@@ -58,12 +58,12 @@ function setIndex(t){for(const l of t.split(/\r?\n/)){const m=l.match(/^([^:]+):
 ix={};for(const p in info){const o=info[p];if(!o.Title||!o.Version)continue;
 const e={p,mode:+o.Mode||0,ts:[...new Set([o.Title,o.TitleUnicode].filter(Boolean).map(nm))],cr:nm(o.Creator||''),v:nm('['+o.Version+']'),v2:nm('['+o.Version.replace(/^\[4K\]\s*/,'')+']')};
 for(const a of[...new Set([o.Artist,o.ArtistUnicode].filter(Boolean))])for(const ti of[...new Set([o.Title,o.TitleUnicode].filter(Boolean))])ix[nm(`${a} - ${ti} (${o.Creator}) [${o.Version}]`)]=e;
-ix['\0'+p]=e}A.note('index entries='+Object.keys(info).length);return Object.keys(info).length}
+ix['\0'+p]=e}return Object.keys(info).length}
 function find(n){const q=nm(n);let h=ix[q];
 if(!h){const all=[...new Set(Object.values(ix))],cr=nm((n.match(/\(([^()]*)\)\s*\[/)||[])[1]||'');
 const c=all.filter(e=>(q.endsWith(e.v)||q.endsWith(e.v2))&&e.ts.some(t=>t&&q.includes(t)))
 .map(e=>({e,s:Math.max(...e.ts.filter(t=>q.includes(t)).map(t=>t.length))+(cr&&e.cr===cr?1000:0)+(e.mode===3?100:0)}))
-.sort((a,b)=>b.s-a.s);h=c[0]&&c[0].e;
+.sort((a,b)=>b.s-a.s);h=c[0]&&c[0].e;A.note('find cand='+c.length+' all='+all.length+' top='+(c[0]?c[0].e.ts.join('/')+'|'+c[0].e.v+'|mode'+c[0].e.mode:'-')+' '+n);
 if(!h){const u=all.filter(e=>e.mode===3&&(q.endsWith(e.v)||q.endsWith(e.v2)));if(u.length===1)h=u[0]}}
 return h?(h.mode===3?h.p:'-'):''}
 function osuSR(N,K){const o=[...N].sort((a,b)=>Math.round(a.s)-Math.round(b.s)),st=Array(K).fill(0),en=Array(K).fill(0),ind=Array(K).fill(0),peaks=[],dec=(v,ms,b)=>v*b**(ms/1000);let hi=0,all=1,peak=0,end=0;
