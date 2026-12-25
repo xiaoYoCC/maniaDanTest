@@ -146,8 +146,9 @@ public class OverlayService extends Service {
       try{ path=String.valueOf(new JSONTokener(v).nextValue()); }catch(Exception e){ path=""; }
       if(path.equals("-")){ say("不是 mania 譜面",name); return; }
       if(path.isEmpty()||path.equals("null")){
-        if(stage==0){ say("深度搜尋中…",name); deep(name,1); }
-        else if(stage==1){ say("更新索引中",name); rescan(false,()->update(2)); }
+        if(stage==0){ say("更新索引中",name); rescan(true,()->update(1)); }
+        else if(stage==1){ say("深度搜尋中…",name); deep(name,2); }
+        else if(stage==2){ say("更新索引中",name); rescan(false,()->update(3)); }
         else { diag("notfound "+name); say("找不到譜面",name); }
         return;
       }
