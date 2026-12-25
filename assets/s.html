@@ -28,7 +28,7 @@ body.dark{background:#000;color:#e8ebf7}body.dark section{background:#141414}bod
 <button onclick="A.checkUpdate()">檢查更新</button>
 <button onclick="A.resetPos()">重置小視窗位置</button>
 <div id="ver" style="margin-top:10px;opacity:.7"></div></section>
-<button onclick="A.diag()">複製診斷資訊</button><button id="go">開始／套用</button><button onclick="A.stop()">停止</button><button onclick="A.clear()">清除譜面索引（下次開始重建）</button>
+<button onclick="A.diag()">複製診斷資訊</button><button id="go">開始／套用</button><button onclick="A.stop()">停止</button><button onclick="if(confirm('確定要清除譜面索引嗎？下次開始會重建。'))A.clear()">清除譜面索引（下次開始重建）</button>
 <div id="sheet"><div class="box"></div></div>
 <script>
 const d={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true,showPattern:true,lang:'orig',tierStyle:'text',theme:'blue',autoUpdate:true};let c=d;try{c=Object.assign({},d,JSON.parse(A.load()))}catch(e){}
@@ -43,7 +43,7 @@ document.querySelectorAll('select').forEach(sel=>{
   btn.onclick=()=>{
     const sh=document.getElementById('sheet');const box=sh.querySelector('.box');box.innerHTML='';
     [...sel.options].forEach(o=>{const b=document.createElement('button');b.textContent=o.textContent;if(o.value==sel.value)b.className='sel';
-      b.onclick=()=>{sel.value=o.value;sync();sel.dispatchEvent(new Event('change'));sh.classList.remove('open')};box.appendChild(b)});
+      b.onclick=ev=>{ev.stopPropagation();sel.value=o.value;sync();sel.dispatchEvent(new Event('change'));sh.classList.remove('open')};box.appendChild(b)});
     sh.classList.add('open');
   };
 });
@@ -51,5 +51,7 @@ document.body.className=c.theme=='light'?'light':c.theme=='dark'?'dark':'';
 document.getElementById('theme').addEventListener('change',e=>document.body.className=e.target.value=='light'?'light':e.target.value=='dark'?'dark':'');
 try{document.getElementById('ver').textContent='目前版本 v'+A.version()}catch(e){}
 if(c.autoUpdate!==false)try{A.checkUpdate()}catch(e){}
-document.getElementById('sheet').onclick=e=>{if(e.target.id=='sheet')e.target.classList.remove('open')};
+let autoTimer;const autoApply=()=>{clearTimeout(autoTimer);autoTimer=setTimeout(()=>document.getElementById('go').click(),400)};
+document.querySelectorAll('input,select').forEach(e=>{e.addEventListener('change',autoApply);e.addEventListener('input',autoApply)});
+const sheetEl=document.getElementById('sheet');sheetEl.addEventListener('click',e=>{if(!e.target.closest('.box button'))sheetEl.classList.remove('open')});sheetEl.addEventListener('touchend',e=>{if(e.target.id=='sheet')sheetEl.classList.remove('open')});
 </script>
