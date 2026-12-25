@@ -14073,7 +14073,7 @@ global.mixedEstimate = mixedEstimate;
 if (typeof module !== "undefined" && module.exports) module.exports = { mixedDan: mixedDan, mixedEstimate: mixedEstimate };
 })(typeof window !== "undefined" ? window : globalThis);
 
-const $=i=>document.getElementById(i),info={};let ix={},cfg={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true},rate=1,last='';
+const $=i=>document.getElementById(i),info={};let ix={},cfg={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true,lang:'orig'},rate=1,last='';
 const nm=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
 function setIndex(t){for(const l of t.split(/\r?\n/)){const m=l.match(/^([^:]+):(\w+)\s*:(.*)$/);if(m)(info[m[1]]=info[m[1]]||{})[m[2]]=m[3].trim()}
 ix={};for(const p in info){const o=info[p];if(!o.Title||!o.Version)continue;
@@ -14100,7 +14100,7 @@ function ready(){msg('準備完成','已索引 '+Object.keys(info).length+' 個�
 function msg(a,b){last='';$('t').textContent=a;$('v').textContent=b||'';$('d').textContent='--';$('s').textContent=$('x').textContent='';anim()}
 function show(t){if(t!==undefined)last=t;const src=last,m=parse(src);if(!m||m.notes.length<=20)return msg('無法分析','物件太少或格式不符');
 const N=m.notes.map(n=>({c:n.c,s:n.s/rate,e:n.e/rate})),r=analyze(N,m.K,m.od),l=ln(N),g=k=>(last.match(new RegExp('^'+k+':(.*)$','m'))||[,''])[1].trim();
-$('t').textContent=g('TitleUnicode')||g('Title');$('v').textContent=g('Version');
+$('t').textContent=cfg.lang=='rom'?(g('Title')||g('TitleUnicode')):(g('TitleUnicode')||g('Title'));$('v').textContent=g('Version');
 let danText;
 const isLN=l>=(m.K==7?.375:.45);
 if(m.K==7){danText=dan7(r.sr,isLN);$('d').textContent=danText}
