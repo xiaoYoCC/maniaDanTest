@@ -45,7 +45,6 @@ public class OverlayService extends Service {
       String hits=read("{ "+F+"'Title:"+title+"' 2>/dev/null; "+F+"'Title: "+title+"' 2>/dev/null; } | sort -u | head -n 300");
       diag("deep hits="+(hits.trim().isEmpty()?0:hits.trim().split("\n").length)+" "+name);
       String t=hits.trim().isEmpty()?"":read(META+" "+hits.replace('\n',' '));
-      diag("realm "+read("ls -l "+D+"/*.realm 2>/dev/null; find "+D+"/files -type f | wc -l; grep -a -o -E '.{0,60}"+title+".{0,60}' "+D+"/client.realm 2>/dev/null | head -n 5"));
       diag("deep meta "+t.replaceAll("(?m)^.*:(Title|Version|Creator|Mode):","$1:").substring(0,Math.min(1500,t.length())));
       save(t,true); index(t); ui.post(()->{ if(name.equals(current)) update(next); });
     }catch(Exception e){ say("搜尋失敗",String.valueOf(e)); } }).start();

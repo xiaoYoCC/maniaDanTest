@@ -14077,7 +14077,7 @@ const $=i=>document.getElementById(i),info={};let ix={},cfg={scale:1,width:260,o
 const nm=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
 function setIndex(t){for(const l of t.split(/\r?\n/)){const m=l.match(/^([^:]+):(\w+)\s*:(.*)$/);if(m)(info[m[1]]=info[m[1]]||{})[m[2]]=m[3].trim()}
 ix={};for(const p in info){const o=info[p];if(!o.Title||!o.Version)continue;
-const e={p,mode:+o.Mode||0,ts:[...new Set([o.Title,o.TitleUnicode].filter(Boolean).map(nm))],cr:nm(o.Creator||''),v:nm('['+o.Version+']'),v2:nm('['+o.Version.replace(/^\[4K\]\s*/,'')+']')};
+const e={p,mode:+o.Mode||0,ts:[...new Set([o.Title,o.TitleUnicode].filter(Boolean).map(nm))],cr:nm(o.Creator||''),v:nm('['+o.Version+']'),v2:nm('['+o.Version.replace(/^\[\d+K\]\s*/i,'')+']')};
 for(const a of[...new Set([o.Artist,o.ArtistUnicode].filter(Boolean))])for(const ti of[...new Set([o.Title,o.TitleUnicode].filter(Boolean))])ix[nm(`${a} - ${ti} (${o.Creator}) [${o.Version}]`)]=e;
 ix['\0'+p]=e}return Object.keys(info).length}
 function find(n){const q=nm(n);let h=ix[q];
