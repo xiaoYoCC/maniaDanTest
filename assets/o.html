@@ -2,10 +2,10 @@
 body{margin:0;font:13px system-ui,sans-serif;color:#fff;background:transparent}
 #c{--a:#ff5c9a;width:260px;box-sizing:border-box;padding:10px 12px;border-radius:14px;background:rgba(16,20,40,var(--o,.9));border-left:4px solid var(--a)}
 #t{font-weight:700;font-size:14px}#v{color:#b9c2e0}#t,#v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#r{display:flex;gap:10px;align-items:center;margin-top:6px}#d{background:var(--a);color:#10142a;font-weight:800;border-radius:10px;padding:6px 10px;font-size:17px;white-space:nowrap;display:flex;align-items:center;gap:6px}#d{overflow:hidden}#d img{height:46px;width:72px;object-fit:contain;object-position:center;display:block;transform:scale(1.15)}#d .tier{font-size:13px;font-weight:700}
+#r{display:flex;gap:10px;align-items:center;margin-top:6px}#d{background:var(--a);color:#10142a;font-weight:800;border-radius:10px;padding:6px 10px;font-size:17px;white-space:nowrap;display:flex;align-items:center;gap:6px}#d{overflow:hidden}#d img{height:40px;width:64px;object-fit:contain;object-position:center;display:block;transform:scale(1.05)}#d .tier{font-size:13px;font-weight:700}
 .in>*{animation:in .45s cubic-bezier(.2,.8,.2,1) both}.in #v{animation-delay:.06s}.in #r{animation-delay:.12s}@keyframes in{from{opacity:0;transform:translateX(-24px)}}
 .danWrap{position:relative;display:inline-block}.danWrap img{transform:translateX(-8px)}.danWrap .badge{position:absolute;top:4%;right:6%;font-size:16px;font-weight:900;letter-spacing:1px;color:#c98d5f;text-shadow:0 1px 0 #5a3a22,0 -1px 0 #2a1a0e,1px 0 0 #2a1a0e,-1px 0 0 #2a1a0e}
-</style><div id="c"><div id="t">mania 段位監控</div><div id="v">準備中…</div><div id="r"><div id="d">--</div><div><div id="s"></div><div id="x"></div></div></div></div>
+</style><div id="c"><div id="t">mania 段位監控</div><div id="v">首次載入索引可能需要一些時間…</div><div id="r"><div id="d">--</div><div><div id="s"></div><div id="x"></div></div></div></div>
 <script>
 // XDC1 4K difficulty -> dan, ported from TheBagelOfMan/Daniel (xdc1.cpp overall
 // rating path + src/dan_scale.py). Skillsets/graph/rice omitted.
@@ -14118,12 +14118,9 @@ $('d').style.display=cfg.showDan?'':'none';
 const parts=[];
 if(cfg.showSR)parts.push('★'+osuSR(N,m.K).toFixed(2));
 if(cfg.showMSD&&m.K==4&&typeof msdOverall=='function'){const mv=msdOverall(N.map(n=>({k:n.c,h:Math.round(n.s),t:n.e>n.s?Math.round(n.e):-1})),1);if(mv>0)parts.push('MSD '+mv.toFixed(2))}
-if(cfg.showSunny)parts.push('Sunny '+r.sr.toFixed(2));
 $('s').textContent=parts.join(' · ');
 const xp=[];
 if(cfg.showOD)xp.push('OD '+m.od);
-if(cfg.showRate)xp.push(rate+'x');
-if(cfg.showLN)xp.push('LN '+Math.round(l*100)+'%');
 $('x').textContent=xp.join(' · ');window.A&&A.note&&A.note(`${$('t').textContent} [${$('v').textContent}] ${rate}x sunny=${r.sr.toFixed(2)} → ${danText}`);anim()}
 function tap(){rate=rate==1?1.5:rate==1.5?.75:1;if(last)show()}
 function setRate(r){r=+r;if(!(r>=.5&&r<=2)||r===rate)return;rate=r;window.A&&A.note&&A.note('rate auto → '+r+'x');if(last)show()}
