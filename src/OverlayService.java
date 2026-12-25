@@ -16,7 +16,7 @@ public class OverlayService extends Service {
   static final String META="grep -H -E '^(Mode|Title|TitleUnicode|Artist|ArtistUnicode|Creator|Version) *:' /dev/null";
   static String scan(boolean inc){
     return "S=/data/local/tmp/maniadan.stamp;touch $S.new;O=;"+(inc?"[ -f $S ]&&O=\"-newer $S\";":"")
-    +"F='find "+D+"/files -type f -size -8192k';$F $O -exec head -c 20 /dev/null {} + 2>/dev/null;mv $S.new $S";
+    +"find "+D+"/files -type f -size -8192k $O 2>/dev/null | xargs -n 100 head -c 20 /dev/null 2>/dev/null;mv $S.new $S";
   }
   static String meta(String heads) throws Exception {
     StringBuilder out=new StringBuilder(), batch=new StringBuilder();
@@ -41,8 +41,8 @@ public class OverlayService extends Service {
     int paren=ttl.lastIndexOf(" ("); if(paren>0) ttl=ttl.substring(0,paren);
     final String title=ttl.trim().replace("'","'\\''");
     new Thread(()->{ try{
-      String F="find "+D+"/files -type f -size -32768k -exec grep -lF ";
-      String hits=read("{ "+F+"'Version:"+ver+"' {} + 2>/dev/null; "+F+"'Version: "+ver+"' {} + 2>/dev/null; "+F+"'Title:"+title+"' {} + 2>/dev/null; "+F+"'Title: "+title+"' {} + 2>/dev/null; "+F+"'TitleUnicode:"+title+"' {} + 2>/dev/null; } | sort -u | head -n 300");
+      String F="find "+D+"/files -type f -size -32768k 2>/dev/null | xargs -n 100 grep -lF ";
+      String hits=read("{ "+F+"'Version:"+ver+"' 2>/dev/null; "+F+"'Version: "+ver+"' 2>/dev/null; "+F+"'Title:"+title+"' 2>/dev/null; "+F+"'Title: "+title+"' 2>/dev/null; "+F+"'TitleUnicode:"+title+"' 2>/dev/null; } | sort -u | head -n 300");
       diag("deep hits="+(hits.trim().isEmpty()?0:hits.trim().split("\n").length)+" "+name);
       String t=hits.trim().isEmpty()?"":read(META+" "+hits.replace('\n',' '));
       diag("realm "+read("ls -l "+D+"/*.realm 2>/dev/null; find "+D+"/files -type f | wc -l; grep -a -o -E '.{0,60}"+title+".{0,60}' "+D+"/client.realm 2>/dev/null | head -n 5"));
