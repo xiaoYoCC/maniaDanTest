@@ -40,6 +40,30 @@ public class MainActivity extends Activity {
       String t=s;
       runOnUiThread(()->{ ((android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(android.content.ClipData.newPlainText("diag",t)); toast("已複製"); });
     }
+    @JavascriptInterface public String version(){ try{ return getPackageManager().getPackageInfo(getPackageName(),0).versionName; }catch(Exception e){ return "?"; } }
+    @JavascriptInterface public void checkUpdate(){
+      new Thread(()->{ try{
+        java.net.HttpURLConnection c=(java.net.HttpURLConnection)new java.net.URL("https://api.github.com/repos/xiaoYoCC/maniaDanTest/releases/latest").openConnection();
+        c.setRequestProperty("User-Agent","maniadan"); c.setConnectTimeout(8000); c.setReadTimeout(8000);
+        StringBuilder sb=new StringBuilder(); java.io.BufferedReader r=new java.io.BufferedReader(new java.io.InputStreamReader(c.getInputStream(),"UTF-8"));
+        for(String l;(l=r.readLine())!=null;) sb.append(l);
+        org.json.JSONObject j=new org.json.JSONObject(sb.toString());
+        String tag=j.getString("tag_name"), url=j.getString("html_url");
+        String cur="v"+version();
+        if(tag.equals(cur)){ toast("已是最新版 "+tag); return; }
+        String apk=null; org.json.JSONArray a=j.getJSONArray("assets");
+        for(int i=0;i<a.length();i++){ org.json.JSONObject x=a.getJSONObject(i); if(x.getString("name").endsWith(".apk")) apk=x.getString("browser_download_url"); }
+        final String fapk=apk;
+        runOnUiThread(()->new android.app.AlertDialog.Builder(MainActivity.this)
+          .setTitle("有新版本 "+tag).setMessage("目前版本 "+cur+"，要下載更新嗎？")
+          .setPositiveButton("下載", (d,w)->{ if(fapk!=null){ android.app.DownloadManager dm=(android.app.DownloadManager)getSystemService(DOWNLOAD_SERVICE);
+            dm.enqueue(new android.app.DownloadManager.Request(Uri.parse(fapk)).setTitle("maniadan "+tag).setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED).setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS,"maniadan-"+tag+".apk"));
+            toast("下載中，完成後點通知安裝"); } })
+          .setNeutralButton("開啟 GitHub", (d,w)->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url))))
+          .setNegativeButton("稍後", null).show());
+      }catch(Exception e){ toast("檢查更新失敗"); } }).start();
+    }
+    @JavascriptInterface public void resetPos(){ getSharedPreferences("p",0).edit().putInt("x",20).putInt("y",20).apply(); toast("位置已重置，重新開始後生效"); }
     @JavascriptInterface public void stop(){ stopService(new Intent(MainActivity.this,OverlayService.class)); }
     @JavascriptInterface public void clear(){ new File(getFilesDir(),"index2.txt").delete(); toast("已清除"); }
   }

@@ -8,7 +8,8 @@ for a in api provider aidl shared; do
 done
 javac -encoding utf-8 -source 8 -target 8 -classpath $JAR:$(ls lib/*.jar | tr '\n' ':') -d classes src/*.java
 $BT/d8 --min-api 26 --lib $JAR --output dex $(find classes -name '*.class') lib/*.jar
-$BT/aapt2 link -o base.apk -I $JAR --manifest AndroidManifest.xml --min-sdk-version 26 --target-sdk-version 34 -A assets
+V=1.$(( ${GITHUB_RUN_NUMBER:-46} - 28 )); sed "s/android:versionName=\"[^\"]*\"/android:versionName=\"$V\"/;s/android:versionCode=\"[^\"]*\"/android:versionCode=\"${GITHUB_RUN_NUMBER:-46}\"/" AndroidManifest.xml > manifest.xml
+$BT/aapt2 link -o base.apk -I $JAR --manifest manifest.xml --min-sdk-version 26 --target-sdk-version 34 -A assets
 zip -qj base.apk dex/classes.dex
 $BT/zipalign -f 4 base.apk aligned.apk
 if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > k.jks; else keytool -genkeypair -keystore k.jks -storepass 123456 -keypass 123456 -alias a -keyalg RSA -keysize 2048 -validity 9999 -dname CN=a; fi

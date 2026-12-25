@@ -8,6 +8,7 @@ button,select,input[type=number]{width:100%;min-height:46px;margin-top:8px;borde
 #sheet button{display:block;width:100%;text-align:left;padding:14px;background:none;color:#e8ebf7}
 #sheet button.sel{color:#ff5c9a;font-weight:800}
 .selbtn{text-align:left;padding:0 14px}
+body.light{background:#f2f4fb;color:#1a1f38}body.light section{background:#fff}body.light button,body.light select{background:#e3e8f7;color:#1a1f38}body.light #go{background:#ff5c9a;color:#fff}body.light #sheet .box{background:#fff}body.light #sheet button{color:#1a1f38;background:none}
 </style>
 <h1>mania 段位監控</h1>
 <section>首次設定<button onclick="A.perm()">1. 允許懸浮視窗</button><button onclick="A.shizuku()">2. 授權 Shizuku</button></section>
@@ -24,12 +25,17 @@ button,select,input[type=number]{width:100%;min-height:46px;margin-top:8px;borde
 <label><input type="checkbox" id="showRate"> 倍速</label>
 <label><input type="checkbox" id="showLN"> LN 比例</label>
 </section>
+<section>設定<label>主題<select id="theme"><option value="dark">黑（深色）</option><option value="light">白（淺色）</option></select></label>
+<label><input type="checkbox" id="autoUpdate"> 開啟軟體時檢查更新</label>
+<button onclick="A.checkUpdate()">檢查更新</button>
+<button onclick="A.resetPos()">重置小視窗位置</button>
+<div id="ver" style="margin-top:10px;opacity:.7"></div></section>
 <button onclick="A.diag()">複製診斷資訊</button><button id="go">開始／套用</button><button onclick="A.stop()">停止</button><button onclick="A.clear()">清除譜面索引（下次開始重建）</button>
 <div id="sheet"><div class="box"></div></div>
 <script>
-const d={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true,lang:'orig',tierStyle:'text'};let c=d;try{c=Object.assign({},d,JSON.parse(A.load()))}catch(e){}
+const d={scale:1,width:260,opacity:.9,accent:'#ff5c9a',title:true,diff:true,showDan:true,showTier:true,showSR:true,showOD:true,showRate:true,showLN:true,showSunny:false,showMSD:true,lang:'orig',tierStyle:'text',theme:'dark',autoUpdate:true};let c=d;try{c=Object.assign({},d,JSON.parse(A.load()))}catch(e){}
 for(const k in d){const e=document.getElementById(k);e[e.type=='checkbox'?'checked':'value']=c[k]}
-go.onclick=()=>{const o={};for(const k in d){const e=document.getElementById(k);o[k]=e.type=='checkbox'?e.checked:(k=='accent'||k=='lang'||k=='tierStyle')?e.value:+e.value}A.start(JSON.stringify(o))};
+go.onclick=()=>{const o={};for(const k in d){const e=document.getElementById(k);o[k]=e.type=='checkbox'?e.checked:(k=='accent'||k=='lang'||k=='tierStyle'||k=='theme')?e.value:+e.value}A.start(JSON.stringify(o))};
 
 document.querySelectorAll('select').forEach(sel=>{
   sel.style.display='none';
@@ -43,5 +49,9 @@ document.querySelectorAll('select').forEach(sel=>{
     sh.classList.add('open');
   };
 });
+document.body.className=c.theme=='light'?'light':'';
+document.getElementById('theme').addEventListener('change',e=>document.body.className=e.target.value=='light'?'light':'');
+try{document.getElementById('ver').textContent='目前版本 v'+A.version()}catch(e){}
+if(c.autoUpdate!==false)try{A.checkUpdate()}catch(e){}
 document.getElementById('sheet').onclick=e=>{if(e.target.id=='sheet')e.target.classList.remove('open')};
 </script>
